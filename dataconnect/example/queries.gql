@@ -1,0 +1,52 @@
+mutation CreateNewUser($displayName: String!, $email: String!, $photoUrl: String, $preferredLanguage: String) @auth(level: USER, insecureReason: "This operation allows any logged-in user to create their profile.") {
+  user_insert(data: {
+    displayName: $displayName,
+    email: $email,
+    createdAt_expr: "request.time",
+    photoUrl: $photoUrl,
+    preferredLanguage: $preferredLanguage
+  }) {
+    id
+  }
+}
+
+mutation AddFlashcard($wordOrPhrase: String!, $translation: String!, $languageId: UUID!) @auth(level: USER) {
+  flashcard_insert(data: {
+    wordOrPhrase: $wordOrPhrase,
+    translation: $translation,
+    languageId: $languageId,
+    userId_expr: "auth.uid",
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+query ListLearningPaths($languageId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only retrieves learning paths.") {
+  learningPaths(where: {languageId: {eq: $languageId}}) {
+    id
+    name
+    description
+    level
+    language {
+      name
+      isoCode
+    }
+  }
+}
+
+query GetMyConversations @auth(level: USER) {
+  conversations(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    language {
+      name
+    }
+    module {
+      name
+    }
+    startTime
+    endTime
+    score
+    transcript
+  }
+}

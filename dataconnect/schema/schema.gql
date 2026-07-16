@@ -1,0 +1,49 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  preferredLanguage: String
+}
+
+type Language @table {
+  name: String!
+  isoCode: String!
+  description: String
+  script: String
+}
+
+type LearningPath @table {
+  name: String!
+  language: Language!
+  createdAt: Timestamp!
+  description: String
+  level: String
+}
+
+type Module @table {
+  name: String!
+  learningPath: LearningPath!
+  orderIndex: Int!
+  description: String
+}
+
+type Conversation @table {
+  user: User!
+  language: Language!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  module: Module
+  score: Float
+  transcript: String
+}
+
+type Flashcard @table {
+  user: User!
+  language: Language!
+  wordOrPhrase: String!
+  translation: String!
+  createdAt: Timestamp!
+  exampleSentence: String
+  lastReviewedAt: Timestamp
+}

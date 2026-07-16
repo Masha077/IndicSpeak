@@ -1,0 +1,114 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This is a seed mutation and can be run by anyone to populate demo data.") {
+  user_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      createdAt: "2023-01-01T10:00:00Z",
+      photoUrl: "https://example.com/alice.jpg",
+      preferredLanguage: "en"
+    },
+    {
+      id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      createdAt: "2023-01-02T11:00:00Z",
+      photoUrl: "https://example.com/bob.jpg",
+      preferredLanguage: "es"
+    }
+  ])
+  language_insertMany(data: [
+    {
+      id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      name: "English",
+      isoCode: "en",
+      description: "Global language",
+      script: "Latin"
+    },
+    {
+      id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      name: "Spanish",
+      isoCode: "es",
+      description: "Official language of Spain and many Latin American countries",
+      script: "Latin"
+    }
+  ])
+  learningPath_insertMany(data: [
+    {
+      id: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      name: "Beginner English",
+      language: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      createdAt: "2023-01-03T12:00:00Z",
+      description: "Introduction to English for absolute beginners",
+      level: "A1"
+    },
+    {
+      id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+      name: "Intermediate Spanish",
+      language: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      createdAt: "2023-01-04T13:00:00Z",
+      description: "Building on basic Spanish for more fluent communication",
+      level: "B1"
+    }
+  ])
+  module_insertMany(data: [
+    {
+      id: "11eebc99-9c0b-4ef8-bb6d-6bb9bd380a77",
+      name: "Greetings and Introductions",
+      learningPath: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      orderIndex: 1,
+      description: "Learn how to greet people and introduce yourself in English."
+    },
+    {
+      id: "22eebc99-9c0b-4ef8-bb6d-6bb9bd380a88",
+      name: "Daily Routines",
+      learningPath: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+      orderIndex: 2,
+      description: "Practice talking about your daily activities in Spanish."
+    }
+  ])
+  flashcard_insertMany(data: [
+    {
+      id: "33eebc99-9c0b-4ef8-bb6d-6bb9bd380a99",
+      user: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      language: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      wordOrPhrase: "Hello",
+      translation: "Hola",
+      createdAt: "2023-01-05T14:00:00Z",
+      exampleSentence: "Hello, how are you?",
+      lastReviewedAt: "2023-10-26T10:00:00Z"
+    },
+    {
+      id: "44eebc99-9c0b-4ef8-bb6d-6bb9bd380b00",
+      user: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      language: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      wordOrPhrase: "Gracias",
+      translation: "Thank you",
+      createdAt: "2023-01-06T15:00:00Z",
+      exampleSentence: "Muchas gracias por tu ayuda.",
+      lastReviewedAt: "2023-10-25T11:00:00Z"
+    }
+  ])
+  conversation_insertMany(data: [
+    {
+      id: "55eebc99-9c0b-4ef8-bb6d-6bb9bd380b11",
+      user: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      language: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      startTime: "2023-10-26T10:05:00Z",
+      endTime: "2023-10-26T10:15:00Z",
+      module: "11eebc99-9c0b-4ef8-bb6d-6bb9bd380a77",
+      score: 0.85,
+      transcript: "Hello, my name is Alice. Nice to meet you."
+    },
+    {
+      id: "66eebc99-9c0b-4ef8-bb6d-6bb9bd380b22",
+      user: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      language: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      startTime: "2023-10-25T11:20:00Z",
+      endTime: "2023-10-25T11:35:00Z",
+      module: "22eebc99-9c0b-4ef8-bb6d-6bb9bd380a88",
+      score: 0.92,
+      transcript: "Hola, me llamo Bob. Encantado de conocerte."
+    }
+  ])
+}
